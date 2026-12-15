@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4741
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.computerretailtradeinerasure.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4741")
+  (:iri-base "https://itonami.cloud/ns/computer-retail-trade-in-erasure#")
+
+  (class :computer-retail-trade-in-erasure/RetailOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-retail-trade-in-erasure/DomainGovernedArtifact])
+    (:primary-key :computer-retail-trade-in-erasure/entityId)
+    (:required [:computer-retail-trade-in-erasure/entityId :computer-retail-trade-in-erasure/orderNumber :computer-retail-trade-in-erasure/customerName :computer-retail-trade-in-erasure/totalAmount :computer-retail-trade-in-erasure/orderDate :computer-retail-trade-in-erasure/isFulfilled])
+    (:invariant "An order cannot transition to fulfilled state unless all linked ConsumerProtectionRule verifications have passed.")
+    (:meaning "governor"))
+
+  (class :computer-retail-trade-in-erasure/TradeInDevice
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-retail-trade-in-erasure/DomainGovernedArtifact])
+    (:primary-key :computer-retail-trade-in-erasure/entityId)
+    (:required [:computer-retail-trade-in-erasure/entityId :computer-retail-trade-in-erasure/deviceSerialNumber :computer-retail-trade-in-erasure/deviceModel :computer-retail-trade-in-erasure/tradeInCreditAmount :computer-retail-trade-in-erasure/conditionScore :computer-retail-trade-in-erasure/receivedDate])
+    (:invariant "Every TradeInDevice must have at least one completed DataErasureMission before a CertificateOfDataDestruction can be issued.")
+    (:meaning "audit-ledger"))
+
+  (class :computer-retail-trade-in-erasure/ConsumerProtectionRule
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-retail-trade-in-erasure/DomainGovernedArtifact])
+    (:primary-key :computer-retail-trade-in-erasure/entityId)
+    (:required [:computer-retail-trade-in-erasure/entityId :computer-retail-trade-in-erasure/jurisdictionCode :computer-retail-trade-in-erasure/ruleText :computer-retail-trade-in-erasure/effectiveDate :computer-retail-trade-in-erasure/isDistanceSelling])
+    (:invariant "A DataErasureMission is considered verified only when isVerified is true and completedAt is non-null.")
+    (:meaning "invariant"))
+
+  (class :computer-retail-trade-in-erasure/DataErasureMission
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-retail-trade-in-erasure/DomainGovernedArtifact])
+    (:primary-key :computer-retail-trade-in-erasure/entityId)
+    (:required [:computer-retail-trade-in-erasure/entityId :computer-retail-trade-in-erasure/missionId :computer-retail-trade-in-erasure/wipeStandard :computer-retail-trade-in-erasure/startedAt :computer-retail-trade-in-erasure/completedAt :computer-retail-trade-in-erasure/isVerified])
+    (:invariant "TradeInScreeningReport.overallCondition must be 'good' or 'fair' for the device to qualify for trade-in credit.")
+    (:meaning "policy"))
+
+  (class :computer-retail-trade-in-erasure/CertificateOfDataDestruction
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-retail-trade-in-erasure/DomainGovernedArtifact])
+    (:primary-key :computer-retail-trade-in-erasure/entityId)
+    (:required [:computer-retail-trade-in-erasure/entityId :computer-retail-trade-in-erasure/certificateNumber :computer-retail-trade-in-erasure/issuedAt :computer-retail-trade-in-erasure/erasureMethod :computer-retail-trade-in-erasure/complianceLevel :computer-retail-trade-in-erasure/isValid])
+    (:invariant "A CertificateOfDataDestruction remains valid for 90 days from issuedAt; after that, isValid must be set to false.")
+    (:meaning "temporal"))
+
+  (class :computer-retail-trade-in-erasure/TradeInScreeningReport
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-retail-trade-in-erasure/DomainGovernedArtifact])
+    (:primary-key :computer-retail-trade-in-erasure/entityId)
+    (:required [:computer-retail-trade-in-erasure/entityId :computer-retail-trade-in-erasure/screeningDate :computer-retail-trade-in-erasure/defectCount :computer-retail-trade-in-erasure/overallCondition :computer-retail-trade-in-erasure/requiresRepair :computer-retail-trade-in-erasure/notes])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A defect screening report documenting the physical and functional condition assessment of a trade-in device."))
+
+  (relation :computer-retail-trade-in-erasure/orderContainsTradeInDevice
+    (:from :computer-retail-trade-in-erasure/RetailOrder)
+    (:to :computer-retail-trade-in-erasure/TradeInDevice)
+    (:foreign-key :computer-retail-trade-in-erasure/entityId))
+
+  (relation :computer-retail-trade-in-erasure/tradeInDeviceHasScreeningReport
+    (:from :computer-retail-trade-in-erasure/TradeInDevice)
+    (:to :computer-retail-trade-in-erasure/TradeInScreeningReport)
+    (:foreign-key :computer-retail-trade-in-erasure/entityId))
+
+  (relation :computer-retail-trade-in-erasure/tradeInDeviceAssignedErasureMission
+    (:from :computer-retail-trade-in-erasure/TradeInDevice)
+    (:to :computer-retail-trade-in-erasure/DataErasureMission)
+    (:foreign-key :computer-retail-trade-in-erasure/entityId))
+
+  (relation :computer-retail-trade-in-erasure/erasureMissionYieldsCertificate
+    (:from :computer-retail-trade-in-erasure/DataErasureMission)
+    (:to :computer-retail-trade-in-erasure/CertificateOfDataDestruction)
+    (:foreign-key :computer-retail-trade-in-erasure/entityId))
+
+  (relation :computer-retail-trade-in-erasure/orderSubjectToProtectionRule
+    (:from :computer-retail-trade-in-erasure/RetailOrder)
+    (:to :computer-retail-trade-in-erasure/ConsumerProtectionRule)
+    (:foreign-key :computer-retail-trade-in-erasure/entityId))
+
+  (action :computer-retail-trade-in-erasure/verify-consumer-protection
+    (:target :computer-retail-trade-in-erasure/RetailOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Checks all applicable jurisdiction-specific consumer-protection rules against the order and flags any violations before fulfillment."))
+
+  (action :computer-retail-trade-in-erasure/screen-trade-in-condition
+    (:target :computer-retail-trade-in-erasure/TradeInDevice)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a defect screening workflow for a trade-in device, producing a condition score and screening report."))
+
+  (action :computer-retail-trade-in-erasure/launch-erasure-mission
+    (:target :computer-retail-trade-in-erasure/DataErasureMission)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatches a robot-executed certified data-wipe mission for a screened trade-in device using the specified erasure standard."))
+
+  (action :computer-retail-trade-in-erasure/issue-destruction-certificate
+    (:target :computer-retail-trade-in-erasure/CertificateOfDataDestruction)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generates and issues a Certificate-of-Data-Destruction upon successful completion and verification of an erasure mission."))
+
+  (action :computer-retail-trade-in-erasure/fulfill-retail-order
+    (:target :computer-retail-trade-in-erasure/RetailOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a retail order as fulfilled after all consumer-protection verifications and trade-in processing steps are complete."))
+
+)

@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-474-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic4741",
+  "ontologySha256": "9c14c717146760c6c4d7ed91097cbbc6519626a0cd33c6c524dd9df89181a1f6",
+  "ontologyMetadataSha256": "376fe99d8723ca4ea12b2e53b36377f390de4d1d8718b78ae9b3067eb6af0a87",
+  "sdkTreeSha256": "e5b220baf1325ea59a6da6b8b8059e92d31805405b5f400fd0bb5fba81d44be3",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2b198dcf3e5c26187c58f790ced8c13e7714caedc05b4cb3f614b975cfb72762"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "50c9222d5a875fed34556d4c3dbdb600cce3e447c41ffc20518391de29883a3c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e1c6ca065988529a8fe0914cb497a2b03b2586ac0b21d05a409f0f3a1d648258"
+    },
+    {
+      "path": "sdk/ontology/actions/fulfillRetailOrder.ts",
+      "sha256": "ad2b3127f9e2e68c4f7340d2fd8ab4c07d3ae7b9f70182ec020ae77fbbb7fff5"
+    },
+    {
+      "path": "sdk/ontology/actions/issueDestructionCertificate.ts",
+      "sha256": "be018e630e11a673c24008f1216d88c4029ce5fc679f0bdcf4ef0433c4f1834f"
+    },
+    {
+      "path": "sdk/ontology/actions/launchErasureMission.ts",
+      "sha256": "35aa025ba25a32594748f45bbf3b1ed0d0a5f22e89ebdd0296bca80823b75d14"
+    },
+    {
+      "path": "sdk/ontology/actions/screenTradeInCondition.ts",
+      "sha256": "251c2be3aa0cf4127b5a59b354e25fec45f28d6f18c348c62ddb667f2b871d36"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyConsumerProtection.ts",
+      "sha256": "84d1c90019d727f23300f5a2120dfc6d6f1f1302cbac9d01738bf599c2007aca"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "9974f6eaa3058d564eac4d5ec804f9b335ecfc831c8345da0caf1c24e640561e"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cfbc95f7127409b1e7b10dd844e702589fef1070bba1fe24ca048aecf322170c"
+    },
+    {
+      "path": "sdk/ontology/objects/CertificateOfDataDestruction.ts",
+      "sha256": "4769fee5c595ab430b618bbbf876ad102172267432efe68a1a5f7df7e5a14032"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsumerProtectionRule.ts",
+      "sha256": "704ff1926c632478035c5d5e0f1d6e2a06da860a216dd582ca07cf483440b68c"
+    },
+    {
+      "path": "sdk/ontology/objects/DataErasureMission.ts",
+      "sha256": "4fe77a9b23b76b89ad3555442877547a81a5466964dccf580b56bc20803604aa"
+    },
+    {
+      "path": "sdk/ontology/objects/RetailOrder.ts",
+      "sha256": "8b73943eb173eb81990c027276b7bfa0843a217e92fa4b0ab83362cd44558c21"
+    },
+    {
+      "path": "sdk/ontology/objects/TradeInDevice.ts",
+      "sha256": "513d16fdf7ec2ebca43d72f9001fcecfc14bd389a7835bf2e7ba0c95d8f3a685"
+    },
+    {
+      "path": "sdk/ontology/objects/TradeInScreeningReport.ts",
+      "sha256": "849fbc1bcffac60d0f0ae6366935eb1a59f613024bc61957960cb7fcdb59ec1e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
