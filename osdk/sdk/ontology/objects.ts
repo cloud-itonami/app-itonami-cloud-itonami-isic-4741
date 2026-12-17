@@ -1,6 +1,6 @@
-export { CertificateOfDataDestruction } from './objects/CertificateOfDataDestruction.js';
-export { ConsumerProtectionRule } from './objects/ConsumerProtectionRule.js';
-export { DataErasureMission } from './objects/DataErasureMission.js';
-export { RetailOrder } from './objects/RetailOrder.js';
-export { TradeInDevice } from './objects/TradeInDevice.js';
-export { TradeInScreeningReport } from './objects/TradeInScreeningReport.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic4741ConceptNode } from './objects/Isic4741ConceptNode.js';
+export { Isic4741CrosswalkEdge } from './objects/Isic4741CrosswalkEdge.js';
+export { Isic4741Receipt } from './objects/Isic4741Receipt.js';
+export { Isic4741SchemeEntry } from './objects/Isic4741SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
